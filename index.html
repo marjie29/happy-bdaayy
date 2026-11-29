@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISSY // 11/30 — Dino Beach Birthday Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: #06131a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Roblox-style tactile bevel & pill styling */
+    .rbx-panel {
+      background: rgba(10, 22, 32, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+    }
+
+    .rbx-pill {
+      background: rgba(9, 19, 28, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+    }
+
+    .rbx-btn {
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.42), 0 10px 20px rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+
+    .rbx-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .rbx-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 5px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.35), 0 0 36px rgba(251, 191, 36, 0.18); }
+      50% { box-shadow: 0 0 28px rgba(45, 212, 191, 0.65), 0 0 52px rgba(251, 191, 36, 0.32); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes bannerDrop {
+      0% { opacity: 0; transform: translate(-50%, -28px) scale(0.92); }
+      15% { opacity: 1; transform: translate(-50%, 0px) scale(1.02); }
+      85% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+    }
+
+    @keyframes screenFlash {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: translateX(-50%) scale(1, 1) rotate(-2deg); }
+      25% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+      50% { transform: translateX(-50%) scale(0.95, 1.09) rotate(-1.5deg); }
+      75% { transform: translateX(-50%) scale(1.05, 0.98) rotate(2.5deg); }
+    }
+
+    @keyframes lanternAscend {
+      0% {
+        transform: translate(-50%, 0) scale(0.92);
+        opacity: 1;
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -78vh) scale(0.52);
+        opacity: 0;
+      }
+    }
+
+    .animate-float-slow { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
+    .animate-shake { animation: shakeError 0.4s ease-in-out; }
+    .animate-quest-banner { animation: bannerDrop 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-flash { animation: screenFlash 0.75s ease-out forwards; }
+    .animate-flame { animation: flameFlicker 0.24s infinite alternate; transform-origin: bottom center; }
+    .animate-lantern-fly { animation: lanternAscend 7.5s cubic-bezier(0.25, 0.85, 0.45, 1) forwards; }
+
+    /* Custom subtle scrollbars for message cards on small screens */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full relative overflow-x-hidden selection:bg-teal-400 selection:text-slate-950">
+
+  <!-- Full-viewport dynamic background & interactive gameplay canvas -->
+  <canvas id="sceneCanvas" class="fixed inset-0 w-full h-full block z-0"></canvas>
+
+  <!-- Unlock / Celebration Flash Overlay -->
+  <div id="flashOverlay" class="pointer-events-none fixed inset-0 bg-amber-200 opacity-0 z-40"></div>
+
+  <!-- Roblox-Style Quest / Obby Toast Banner -->
+  <div id="questBannerContainer" class="pointer-events-none fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl hidden">
+    <div id="questBannerCard" class="rbx-panel px-4 py-3 sm:px-6 sm:py-3.5 flex items-center gap-3.5 border-amber-300/50 bg-slate-900/90">
+      <div id="questBannerIcon" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl shadow-lg shrink-0">
+        🦕
+      </div>
+      <div class="min-w-0 flex-1">
+        <div id="questBannerTag" class="text-[11px] font-bold uppercase tracking-widest text-amber-300">QUEST UNLOCKED</div>
+        <div id="questBannerTitle" class="font-display text-base sm:text-lg font-bold text-white truncate">Welcome, Missy!</div>
+        <div id="questBannerSub" class="text-xs sm:text-sm text-slate-300 truncate">Your Dino-Beach birthday adventure begins now.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Roblox-Style HUD (Visible once unlocked) -->
+  <header id="robloxHud" class="hidden fixed top-0 inset-x-0 z-30 px-2.5 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left HUD: Stage & Difficulty -->
+      <div class="rbx-pill px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5 pointer-events-auto">
+        <span class="text-lg sm:text-xl" id="hudStageEmoji">🌴</span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="hudStageLabel" class="font-display text-xs sm:text-sm font-bold tracking-wide text-teal-300">MISSION 1 / 3</span>
+            <span id="hudDiffStars" class="text-xs sm:text-sm text-amber-300" title="Difficulty">★★★☆☆</span>
+          </div>
+          <div id="hudMissionName" class="text-[11px] sm:text-xs text-slate-200 font-medium leading-tight">ENJOY • Lagoon Rush</div>
+        </div>
+      </div>
+
+      <!-- Center HUD: Countdown Timer -->
+      <div id="hudTimerBox" class="rbx-pill px-3.5 py-1.5 sm:px-5 sm:py-2 flex items-center gap-2.5 pointer-events-auto">
+        <span class="text-base sm:text-lg">⏱️</span>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">TIME</span>
+          <span id="hudTimerText" class="font-display text-lg sm:text-2xl font-bold text-white tabular-nums">00.0s</span>
+        </div>
+        <div class="w-16 sm:w-24 h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-white/10">
+          <div id="hudTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 transition-all duration-75 w-full"></div>
+        </div>
+      </div>
+
+      <!-- Right HUD: Shards / Score + Audio Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+        <div class="rbx-pill px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-1.5">
+          <span class="text-sm sm:text-base">💎</span>
+          <span id="hudScoreText" class="font-display text-xs sm:text-sm font-bold text-amber-200">0</span>
+        </div>
+
+        <button id="btnMelodyToggle" type="button" class="rbx-pill px-2.5 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-200 hover:bg-slate-800/90 transition cursor-pointer" title="Toggle Happy Birthday Melody">
+          <span id="melodyIcon">🎶</span>
+          <span id="melodyLabel" class="hidden md:inline">Bday Tune</span>
+        </button>
+
+        <button id="btnMuteToggle" type="button" class="rbx-pill px-2.5 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-100 hover:bg-slate-800/90 transition cursor-pointer" title="Mute / Unmute Sound Effects">
+          <span id="muteIcon">🔊</span>
+          <span id="muteLabel" class="hidden sm:inline">SFX</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-20 min-h-screen w-full flex flex-col items-center justify-center px-3 sm:px-6 pt-16 pb-6">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 0: SURPRISE INTRO & PASSCODE VAULT (11/30)           -->
+    <!-- ========================================================= -->
+    <section id="passcodeScreen" class="w-full max-w-md rbx-panel p-5 sm:p-8 animate-pulse-glow relative overflow-hidden">
+      <!-- Decorative corner badges -->
+      <div class="flex items-center justify-between mb-4">
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-teal-500/15 text-teal-300 border border-teal-400/30">
+          DINO BEACH VAULT
+        </span>
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-amber-500/15 text-amber-300 border border-amber-400/30">
+          MISSY // 11/30
+        </span>
+      </div>
+
+      <!-- Mysterious Surprise Header -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-teal-400/20 via-amber-300/15 to-rose-400/20 border border-white/20 mb-4 animate-float-slow relative">
+          <span class="text-4xl">🦕</span>
+          <span class="text-xl absolute -bottom-1 -right-1 bg-slate-900/90 rounded-full p-1 border border-amber-300/40">🔒</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Something Mysterious Awaits, <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-amber-200 to-rose-300">Missy</span>
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          A secret beach &amp; dinosaur quest was crafted especially for you. Enter your birthday passcode to unlock the portal.
+        </p>
+      </div>
+
+      <!-- Passcode Form -->
+      <form id="passcodeForm" class="space-y-4">
+        <div>
+          <label for="passcodeInput" class="block text-xs font-semibold uppercase tracking-wider text-teal-200/90 mb-1.5">
+            Missy's Birthday Passcode (MM/DD)
+          </label>
+          <input
+            id="passcodeInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="Enter 11/30"
+            class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/75 border-2 border-white/15 focus:border-teal-400 focus:outline-none text-center font-display text-xl sm:text-2xl font-bold tracking-widest text-white placeholder:text-slate-500 transition"
+          />
+          <div id="passcodeError" class="hidden mt-2 text-xs font-medium text-rose-300 text-center">
+            Hmm, that doesn't unlock the Dino Gate! Try Missy's birthday (11/30).
+          </div>
+          <div id="passcodeHintBox" class="hidden mt-2.5 p-3 rounded-xl bg-amber-400/10 border border-amber-300/30 text-xs text-amber-200 text-center">
+            💡 Secret Hint: Missy's special day is <span class="font-bold underline">11/30</span> (November 30).
+          </div>
+        </div>
+
+        <button type="submit" class="rbx-btn w-full py-3.5 px-5 bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-300 text-slate-950 text-base sm:text-lg font-bold flex items-center justify-center gap-2">
+          <span>🔓</span>
+          <span>UNLOCK BIRTHDAY QUEST</span>
+        </button>
+      </form>
+
+      <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
+        <button id="btnPasscodeHint" type="button" class="hover:text-amber-300 transition underline underline-offset-2 cursor-pointer">
+          Need a hint?
+        </button>
+        <span>3 Timed Missions • Finale</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MISSION BRIEFING / COMPLETION OVERLAY CARD (Between Steps)  -->
+    <!-- ========================================================= -->
+    <section id="stageCard" class="hidden w-full max-w-xl rbx-panel p-5 sm:p-7 relative">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span id="stageCardBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-400/15 text-teal-300 border border-teal-300/30">
+          MISSION 1 • DIFFICULTY ★★★☆☆
+        </span>
+        <span id="stageCardEmotion" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400/15 text-amber-200 border border-amber-300/30">
+          🌴 ENJOY
+        </span>
+      </div>
+
+      <h2 id="stageCardTitle" class="font-display text-2xl sm:text-3xl font-bold text-white">
+        Tropical Beach &amp; Dino Lagoon
+      </h2>
+
+      <p id="stageCardDesc" class="mt-2 text-sm text-slate-200 leading-relaxed">
+        Catch tropical mangos, seashells, and friendly baby dinos while dodging scurrying crabs and drifting crates before time runs out!
+      </p>
+
+      <!-- Greeting / Message Reveal Box (Shown when a mission is cleared or replayed) -->
+      <div id="stageGreetingBox" class="hidden mt-4 p-4 rounded-2xl bg-slate-950/65 border border-white/15 max-h-56 overflow-y-auto custom-scroll space-y-2">
+        <div id="stageGreetingLabel" class="text-[11px] font-bold uppercase tracking-widest text-amber-300">
+          SPECIAL BIRTHDAY GREETING UNLOCKED
+        </div>
+        <p id="stageGreetingText" class="text-sm sm:text-[15px] text-slate-100 leading-relaxed whitespace-pre-line"></p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <button id="btnStartOrNext" type="button" class="rbx-btn flex-1 py-3.5 px-5 bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 text-base sm:text-lg font-bold flex items-center justify-center gap-2">
+          <span id="btnStartOrNextIcon">▶</span>
+          <span id="btnStartOrNextText">START MISSION</span>
+        </button>
+
+        <button id="btnRetryMission" type="button" class="hidden rbx-btn py-3.5 px-4 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>↻</span>
+          <span>RETRY</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVE GAMEPLAY FLOATING PROMPT & ASSIST BAR                -->
+    <!-- ========================================================= -->
+    <div id="activeGameBar" class="hidden fixed bottom-4 inset-x-3 sm:inset-x-6 z-30 pointer-events-none">
+      <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 pointer-events-auto">
+        <div class="rbx-pill px-4 py-2 text-xs sm:text-sm text-slate-100 flex items-center gap-2.5 w-full sm:w-auto justify-center sm:justify-start">
+          <span id="gameObjectiveIcon" class="text-base">🎯</span>
+          <span id="gameObjectiveText" class="font-medium">Collect 12 Dino-Beach items before time runs out!</span>
+          <span id="gameProgressBadge" class="ml-1 px-2 py-0.5 rounded-full bg-teal-400/20 text-teal-200 font-display font-bold text-xs">0 / 12</span>
+        </div>
+
+        <!-- Assist button only appears if timer expires so she never gets stuck forever -->
+        <button id="btnAssistAdvance" type="button" class="hidden rbx-btn px-4 py-2 bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>⚡</span>
+          <span>Dino Boost: Continue Mission</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: GRAND FINALE — CANDLE, FIREWORKS, WISH & LANTERN  -->
+    <!-- ========================================================= -->
+    <section id="finaleSection" class="hidden w-full max-w-2xl rbx-panel p-5 sm:p-8 relative z-30 my-auto">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-400/15 text-amber-300 border border-amber-300/30 mb-2">
+          GRAND FINALE • HAPPY BIRTHDAY MISSY
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+          Make a Wish &amp; Blow the Candle 🎂
+        </h2>
+        <p id="finaleSubtitle" class="mt-1.5 text-xs sm:text-sm text-slate-300">
+          Tap the glowing flame or press <span class="text-amber-300 font-semibold">Blow Candle</span> to light up the Dino Beach sky with fireworks!
+        </p>
+      </div>
+
+      <!-- Interactive Birthday Cake Stage -->
+      <div class="relative rounded-3xl bg-slate-950/60 border border-white/15 p-5 sm:p-7 flex flex-col items-center justify-center overflow-hidden">
+        <!-- Cake SVG / Visual -->
+        <div class="relative w-52 h-48 sm:w-60 sm:h-52 flex items-end justify-center select-none">
+          <!-- Candle -->
+          <div class="relative z-10 flex flex-col items-center mb-[88px] sm:mb-[96px]">
+            <!-- Flame (clickable to blow out) -->
+            <button
+              id="candleFlameBtn"
+              type="button"
+              aria-label="Blow out birthday candle"
+              class="relative w-8 h-11 -mb-1 flex items-center justify-center cursor-pointer focus:outline-none group"
+              title="Click or tap to blow out the candle!"
+            >
+              <span id="candleFlame" class="animate-flame block w-5 h-8 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 shadow-[0_0_20px_rgba(251,191,36,0.95),0_0_40px_rgba(249,115,22,0.75)] transition-all duration-300"></span>
+              <span id="candleSmoke" class="opacity-0 text-xs font-bold text-slate-300 transition-opacity duration-500">💨</span>
+            </button>
+            <!-- Candle Stick -->
+            <div class="w-4 h-12 rounded-md bg-gradient-to-b from-rose-300 via-pink-400 to-rose-500 border border-white/30 shadow-md flex flex-col justify-evenly overflow-hidden">
+              <div class="w-full h-1 bg-white/60 -rotate-12"></div>
+              <div class="w-full h-1 bg-white/60 -rotate-12"></div>
+              <div class="w-full h-1 bg-white/60 -rotate-12"></div>
+            </div>
+          </div>
+
+          <!-- Cake Tiers -->
+          <svg viewBox="0 0 260 140" class="absolute bottom-0 inset-x-0 w-full h-36 drop-shadow-[0_12px_20px_rgba(0,0,0,0.5)]">
+            <!-- Plate -->
+            <ellipse cx="130" cy="128" rx="116" ry="10" fill="#cbd5e1" opacity="0.85" />
+            <ellipse cx="130" cy="126" rx="108" ry="8" fill="#f8fafc" />
+            <!-- Bottom Tier -->
+            <rect x="38" y="76" width="184" height="48" rx="16" fill="#2dd4bf" />
+            <rect x="38" y="76" width="184" height="16" rx="10" fill="#99f6e4" />
+            <!-- Frosting drips bottom -->
+            <circle cx="58" cy="92" r="7" fill="#99f6e4" />
+            <circle cx="86" cy="94" r="6" fill="#99f6e4" />
+            <circle cx="118" cy="91" r="7" fill="#99f6e4" />
+            <circle cx="152" cy="94" r="6" fill="#99f6e4" />
+            <circle cx="184" cy="92" r="7" fill="#99f6e4" />
+            <circle cx="206" cy="91" r="5" fill="#99f6e4" />
+            <!-- Top Tier -->
+            <rect x="64" y="42" width="132" height="38" rx="14" fill="#fb7185" />
+            <rect x="64" y="42" width="132" height="14" rx="9" fill="#fecdd3" />
+            <!-- Sprinkles -->
+            <circle cx="72" cy="106" r="3" fill="#fde047" />
+            <circle cx="105" cy="108" r="3" fill="#ffffff" />
+            <circle cx="136" cy="105" r="3" fill="#fef08a" />
+            <circle cx="168" cy="108" r="3" fill="#ffffff" />
+            <circle cx="195" cy="106" r="3" fill="#fde047" />
+            <circle cx="88" cy="64" r="2.5" fill="#fde047" />
+            <circle cx="130" cy="66" r="2.5" fill="#ffffff" />
+            <circle cx="170" cy="64" r="2.5" fill="#fef08a" />
+          </svg>
+        </div>
+
+        <!-- Blow Candle & Mic Controls -->
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btnBlowCandle" type="button" class="rbx-btn px-5 py-2.5 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 text-slate-950 text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>🌬️</span>
+            <span id="btnBlowCandleText">BLOW THE CANDLE</span>
+          </button>
+          <button id="btnMicBlow" type="button" class="rbx-pill px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-teal-200 hover:bg-slate-800/90 flex items-center gap-1.5 cursor-pointer" title="Optional: Blow into your microphone">
+            <span>🎙️</span>
+            <span id="btnMicBlowLabel">Mic Blow</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Birthday Wish Box (Unlocks right after blowing the candle, or always accessible) -->
+      <div id="wishBoxContainer" class="mt-5 p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-amber-300/30 transition-all">
+        <div class="flex items-center justify-between mb-2">
+          <label for="birthdayWishInput" class="font-display text-base sm:text-lg font-bold text-amber-200 flex items-center gap-2">
+            <span>🏮</span>
+            <span>Write Missy's Birthday Wish</span>
+          </label>
+          <span class="text-[11px] uppercase tracking-wider text-teal-300 font-semibold">Sky Lantern</span>
+        </div>
+        <p class="text-xs text-slate-300 mb-3">
+          Type your wish for yourself on your birthday. When you release it, a glowing lantern will carry your wish upward into the beach &amp; dino night sky so your dream comes true.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="birthdayWishInput"
+            type="text"
+            maxlength="140"
+            placeholder="I wish for endless happiness, adventures, and..."
+            class="flex-1 px-4 py-3 rounded-xl bg-slate-950/80 border border-white/15 focus:border-amber-300 focus:outline-none text-sm text-white placeholder:text-slate-500"
+          />
+          <button id="btnReleaseLantern" type="button" class="rbx-btn px-5 py-3 bg-gradient-to-r from-amber-300 to-yellow-400 text-slate-950 text-sm sm:text-base font-bold flex items-center justify-center gap-2 shrink-0">
+            <span>🏮</span>
+            <span>SEND LANTERN</span>
+          </button>
+        </div>
+        <div id="wishStatusMsg" class="hidden mt-3 text-xs sm:text-sm text-amber-200 font-medium"></div>
+      </div>
+
+      <!-- Replay Adventure Button -->
+      <div class="mt-5 flex items-center justify-between text-xs text-slate-400">
+        <span>Made with effort, laughs &amp; happy tears for Missy ✨</span>
+        <button id="btnReplayAll" type="button" class="hover:text-teal-300 underline underline-offset-2 cursor-pointer">
+          Play Quest Again
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Sky Lantern Element (Animated upward when wish is sent) -->
+  <div id="flyingLantern" class="hidden fixed bottom-10 left-1/2 z-50 pointer-events-none flex flex-col items-center">
+    <div id="flyingLanternCaption" class="mb-2 px-3.5 py-1.5 rounded-full bg-amber-950/90 border border-amber-300/60 text-amber-100 text-xs sm:text-sm font-medium shadow-lg max-w-xs text-center truncate">
+      May your dream come true ✨
+    </div>
+    <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-t-3xl rounded-b-xl bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 border-2 border-amber-100/80 shadow-[0_0_35px_rgba(251,191,36,0.95),0_0_70px_rgba(249,115,22,0.7)] flex items-end justify-center p-2">
+      <div class="w-4 h-4 rounded-full bg-yellow-100 animate-pulse shadow-[0_0_12px_#fff]"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED WEB AUDIO ENGINE (SFX + HAPPY BIRTHDAY MELODY)
+    // =========================================================================
+    const SoundEngine = (() => {
+      let ctx = null;
+      let muted = false;
+      let melodyPlaying = false;
+      let melodyTimer = null;
+      let melodyStep = 0;
+
+      // Happy Birthday notes in Hz (C4 scale)
+      const BIRTHDAY_NOTES = [
+        { f: 261.63, d: 0.32 }, // C4 - Hap-
+        { f: 261.63, d: 0.18 }, // C4 - py
+        { f: 293.66, d: 0.50 }, // D4 - Birth-
+        { f: 261.63, d: 0.50 }, // C4 - day
+        { f: 349.23, d: 0.50 }, // F4 - to
+        { f: 329.63, d: 0.90 }, // E4 - you,
+
+        { f: 261.63, d: 0.32 }, // C4 - Hap-
+        { f: 261.63, d: 0.18 }, // C4 - py
+        { f: 293.66, d: 0.50 }, // D4 - Birth-
+        { f: 261.63, d: 0.50 }, // C4 - day
+        { f: 392.00, d: 0.50 }, // G4 - to
+        { f: 349.23, d: 0.90 }, // F4 - you,
+
+        { f: 261.63, d: 0.32 }, // C4 - Hap-
+        { f: 261.63, d: 0.18 }, // C4 - py
+        { f: 523.25, d: 0.50 }, // C5 - Birth-
+        { f: 440.00, d: 0.50 }, // A4 - day
+        { f: 349.23, d: 0.50 }, // F4 - dear
+        { f: 329.63, d: 0.50 }, // E4 - Mis-
+        { f: 293.66, d: 0.85 }, // D4 - sy,
+
+        { f: 466.16, d: 0.32 }, // Bb4 - Hap-
+        { f: 466.16, d: 0.18 }, // Bb4 - py
+        { f: 440.00, d: 0.50 }, // A4 - Birth-
+        { f: 349.23, d: 0.50 }, // F4 - day
+        { f: 392.00, d: 0.50 }, // G4 - to
+        { f: 349.23, d: 1.05 }  // F4 - you!
+      ];
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration = 0.2, type = 'triangle', volume = 0.14, delay = 0, slideTo = null) {
+        if (muted) return;
+        const c = ensureContext();
+        if (!c) return;
+        try {
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (err) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      function playUnlockDino() {
+        playTone(196, 0.22, 'sawtooth', 0.12, 0, 293.66);
+        playTone(293.66, 0.22, 'triangle', 0.16, 0.16, 392);
+        playTone(523.25, 0.35, 'triangle', 0.16, 0.32, 659.25);
+        playTone(783.99, 0.45, 'sine', 0.15, 0.48);
+      }
+
+      function playCollect() {
+        playTone(587.33, 0.11, 'sine', 0.15, 0, 880);
+      }
+
+      function playHitObstacle() {
+        playTone(190, 0.18, 'sawtooth', 0.14, 0, 95);
+      }
+
+      function playLaughBoing() {
+        playTone(240, 0.14, 'triangle', 0.15, 0, 520);
+        playTone(520, 0.14, 'sine', 0.13, 0.12, 320);
+        playTone(440, 0.16, 'triangle', 0.14, 0.24, 660);
+      }
+
+      function playHeartChime() {
+        playTone(523.25, 0.45, 'sine', 0.13, 0);
+        playTone(659.25, 0.55, 'sine', 0.12, 0.14);
+        playTone(783.99, 0.7, 'sine', 0.12, 0.28);
+      }
+
+      function playMissionWin() {
+        playTone(523.25, 0.16, 'triangle', 0.16, 0);
+        playTone(659.25, 0.16, 'triangle', 0.16, 0.14);
+        playTone(783.99, 0.16, 'triangle', 0.16, 0.28);
+        playTone(1046.5, 0.45, 'sine', 0.18, 0.42);
+      }
+
+      function playBlowCandle() {
+        if (muted) return;
+        const c = ensureContext();
+        if (!c) return;
+        try {
+          const duration = 0.55;
+          const bufferSize = Math.floor(c.sampleRate * duration);
+          const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+          }
+          const noise = c.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = c.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(900, c.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(260, c.currentTime + duration);
+
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.24, c.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+          noise.start();
+        } catch (err) {}
+      }
+
+      function playFireworkPop() {
+        playTone(220 + Math.random() * 160, 0.16, 'sine', 0.11, 0, 720);
+        playTone(880 + Math.random() * 420, 0.22, 'triangle', 0.07, 0.14, 240);
+      }
+
+      function scheduleNextBirthdayNote() {
+        if (!melodyPlaying) return;
+        const note = BIRTHDAY_NOTES[melodyStep % BIRTHDAY_NOTES.length];
+        melodyStep++;
+        playTone(note.f, note.d * 0.92, 'triangle', muted ? 0 : 0.11);
+        melodyTimer = setTimeout(scheduleNextBirthdayNote, note.d * 1000);
+      }
+
+      function startMelody() {
+        ensureContext();
+        if (melodyPlaying) return;
+        melodyPlaying = true;
+        updateMelodyUI();
+        scheduleNextBirthdayNote();
+      }
+
+      function stopMelody() {
+        melodyPlaying = false;
+        if (melodyTimer) {
+          clearTimeout(melodyTimer);
+          melodyTimer = null;
+        }
+        updateMelodyUI();
+      }
+
+      function toggleMelody() {
+        if (melodyPlaying) {
+          stopMelody();
+        } else {
+          startMelody();
+        }
+      }
+
+      function toggleMute() {
+        muted = !muted;
+        if (!muted) ensureContext();
+        updateMuteUI();
+      }
+
+      function updateMelodyUI() {
+        const btn = document.getElementById('btnMelodyToggle');
+        const label = document.getElementById('melodyLabel');
+        const icon = document.getElementById('melodyIcon');
+        if (!btn || !label || !icon) return;
+        if (melodyPlaying) {
+          icon.textContent = '🎵';
+          label.textContent = 'Playing Bday';
+          btn.classList.add('border-amber-300/60', 'text-amber-200');
+        } else {
+          icon.textContent = '🎶';
+          label.textContent = 'Bday Tune';
+          btn.classList.remove('border-amber-300/60', 'text-amber-200');
+        }
+      }
+
+      function updateMuteUI() {
+        const icon = document.getElementById('muteIcon');
+        const label = document.getElementById('muteLabel');
+        if (!icon || !label) return;
+        icon.textContent = muted ? '🔇' : '🔊';
+        label.textContent = muted ? 'Muted' : 'SFX';
+      }
+
+      return {
+        ensureContext,
+        playUnlockDino,
+        playCollect,
+        playHitObstacle,
+        playLaughBoing,
+        playHeartChime,
+        playMissionWin,
+        playBlowCandle,
+        playFireworkPop,
+        startMelody,
+        stopMelody,
+        toggleMelody,
+        toggleMute
+      };
+    })();
+
+    // =========================================================================
+    // 2. QUEST & MISSION DATA (DIFFICULTIES 3, 4, 5 + EMOTIONAL GREETINGS)
+    // =========================================================================
+    const MISSIONS = [
+      {
+        id: 1,
+        difficulty: 3,
+        stars: '★★★☆☆',
+        emotion: '🌴 ENJOY',
+        emoji: '🌴',
+        title: 'Mission 1: Dino Lagoon Rush',
+        briefDesc: 'Difficulty 3/5 — Sprint across the tropical Dino Lagoon! Tap or move your dino to catch 12 sunny treats & baby dinos while dodging scurrying crabs and drifting crates before the clock hits zero.',
+        objectiveText: 'Catch 12 Dino-Beach treats before time runs out!',
+        goalCount: 12,
+        timeLimit: 18.0,
+        theme: 'lagoon',
+        greetingLabel: 'MISSION 1 COMPLETE • ENJOY YOUR DAY, MISSY!',
+        greetingText:
+          'Happy Birthday, Missy! 🌴🦕\n\nFirst mission is all about pure ENJOYMENT—sunshine on your face, warm tropical waves, and tiny dinos cheering you on. Today belongs to you, so breathe in the good vibes, soak in every smile, and enjoy every single second of being celebrated!'
+      },
+      {
+        id: 2,
+        difficulty: 4,
+        stars: '★★★★☆',
+        emotion: '😂 LAUGH',
+        emoji: '🦖',
+        title: 'Mission 2: Goofy T-Rex Chaos',
+        briefDesc: 'Difficulty 4/5 — Fast & tricky! Hit 14 goofy dancing T-Rexes & beach-crab targets as they hop and shift, while avoiding dramatic "NOPE / DECOY" buttons under a tight timer!',
+        objectiveText: 'Bonk 14 goofy T-Rex targets (avoid decoys!) in time!',
+        goalCount: 14,
+        timeLimit: 16.0,
+        theme: 'chaos',
+        greetingLabel: 'MISSION 2 COMPLETE • LAUGH OUT LOUD!',
+        greetingText:
+          'Okay, be honest—did you just snort-laugh at a pixelated T-Rex wearing sunglasses on a beach?! 😂🦖🏖️\n\nEven if a giant prehistoric lizard tried to act tough today, it still has tiny arms and zero chill—just like the funniest moments with you! Keep laughing loud, Missy, because your laugh makes every ordinary day ten times brighter.'
+      },
+      {
+        id: 3,
+        difficulty: 5,
+        stars: '★★★★★',
+        emotion: '🥹 TEARY EYES',
+        emoji: '🌅',
+        title: 'Mission 3: Sunset Cove of Memories',
+        briefDesc: 'Difficulty 5/5 — Most intense challenge! Tap 16 fast-drifting golden star-shells & glowing heart-embers across the twilight dinosaur cove before time runs out.',
+        objectiveText: 'Gather 16 glowing cove stars before time expires!',
+        goalCount: 16,
+        timeLimit: 15.5,
+        theme: 'sunset',
+        greetingLabel: 'MISSION 3 COMPLETE • FROM THE HEART',
+        greetingText:
+          'Take a quiet breath right here, Missy... 🌅🥹🦕\n\nSomeone spent real time, care, and thought building this little dino-beach world for you—not because it had to be fancy, but because you genuinely matter. Watching you grow, shine, and carry so much heart makes people proud to know you. If your eyes get a little teary, let them—those are happy tears for someone truly special.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION & GAME STATE
+    // =========================================================================
+    const state = {
+      phase: 'LOCKED', // 'LOCKED' | 'BRIEFING' | 'PLAYING' | 'MISSION_DONE' | 'FINALE'
+      missionIndex: 0,
+      score: 0,
+      progress: 0,
+      timeLeft: 0,
+      maxTime: 18,
+      timerExpired: false,
+      candleBlown: false,
+      lanternSent: false,
+      pointer: { x: 0, y: 0, active: false },
+      player: { x: 0, y: 0, r: 26 },
+      targets: [],
+      hazards: [],
+      particles: [],
+      fireworks: [],
+      spawnAccumulator: 0,
+      hazardAccumulator: 0,
+      lastFrameTime: 0
+    };
+
+    const canvas = document.getElementById('sceneCanvas');
+    const ctx = canvas.getContext('2d');
+    let canvasW = window.innerWidth;
+    let canvasH = window.innerHeight;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasW = window.innerWidth;
+      canvasH = window.innerHeight;
+      canvas.width = Math.floor(canvasW * dpr);
+      canvas.height = Math.floor(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!state.player.x && !state.player.y) {
+        state.player.x = canvasW * 0.5;
+        state.player.y = canvasH * 0.68;
+      } else {
+        state.player.x = Math.min(Math.max(state.player.x, 36), canvasW - 36);
+        state.player.y = Math.min(Math.max(state.player.y, 90), canvasH - 60);
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // =========================================================================
+    // 4. UI HELPERS & ROBLOX QUEST BANNER
+    // =========================================================================
+    let bannerTimeout = null;
+    function showQuestBanner(tag, title, sub, icon = '🦕') {
+      const container = document.getElementById('questBannerContainer');
+      const card = document.getElementById('questBannerCard');
+      document.getElementById('questBannerTag').textContent = tag;
+      document.getElementById('questBannerTitle').textContent = title;
+      document.getElementById('questBannerSub').textContent = sub;
+      document.getElementById('questBannerIcon').textContent = icon;
+
+      container.classList.remove('hidden');
+      card.classList.remove('animate-quest-banner');
+      void card.offsetWidth;
+      card.classList.add('animate-quest-banner');
+
+      if (bannerTimeout) clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(() => {
+        container.classList.add('hidden');
+      }, 3200);
+    }
+
+    function triggerScreenFlash() {
+      const flash = document.getElementById('flashOverlay');
+      flash.classList.remove('animate-flash');
+      void flash.offsetWidth;
+      flash.classList.add('animate-flash');
+    }
+
+    function updateHud() {
+      const hud = document.getElementById('robloxHud');
+      if (state.phase === 'LOCKED') {
+        hud.classList.add('hidden');
+        return;
+      }
+      hud.classList.remove('hidden');
+
+      document.getElementById('hudScoreText').textContent = String(state.score);
+
+      const m = MISSIONS[Math.min(state.missionIndex, MISSIONS.length - 1)];
+      if (state.phase === 'FINALE') {
+        document.getElementById('hudStageEmoji').textContent = '🎂';
+        document.getElementById('hudStageLabel').textContent = 'FINALE';
+        document.getElementById('hudDiffStars').textContent = '✨WISH✨';
+        document.getElementById('hudMissionName').textContent = 'Candle • Fireworks • Lantern';
+        document.getElementById('hudTimerText').textContent = '∞';
+        document.getElementById('hudTimerBar').style.width = '100%';
+        return;
+      }
+
+      document.getElementById('hudStageEmoji').textContent = m.emoji;
+      document.getElementById('hudStageLabel').textContent = `MISSION ${m.id} / 3`;
+      document.getElementById('hudDiffStars').textContent = m.stars;
+      document.getElementById('hudMissionName').textContent = `${m.emotion.replace(/^[^\s]+\s/, '')} • Diff ${m.difficulty}/5`;
+
+      const clampedTime = Math.max(0, state.timeLeft);
+      document.getElementById('hudTimerText').textContent = `${clampedTime.toFixed(1)}s`;
+      const pct = Math.max(0, Math.min(100, (clampedTime / state.maxTime) * 100));
+      const bar = document.getElementById('hudTimerBar');
+      bar.style.width = `${pct}%`;
+      if (pct < 28) {
+        bar.className = 'h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-75';
+      } else {
+        bar.className = 'h-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 transition-all duration-75';
+      }
+
+      document.getElementById('gameProgressBadge').textContent = `${Math.min(state.progress, m.goalCount)} / ${m.goalCount}`;
+    }
+
+    // =========================================================================
+    // 5. PASSCODE UNLOCK FLOW (11/30)
+    // =========================================================================
+    const passcodeForm = document.getElementById('passcodeForm');
+    const passcodeInput = document.getElementById('passcodeInput');
+    const passcodeError = document.getElementById('passcodeError');
+    const passcodeHintBox = document.getElementById('passcodeHintBox');
+
+    document.getElementById('btnPasscodeHint').addEventListener('click', () => {
+      SoundEngine.ensureContext();
+      passcodeHintBox.classList.toggle('hidden');
+    });
+
+    function isValidPasscode(raw) {
+      const cleaned = raw.trim().toLowerCase().replace(/\s+/g, '');
+      const digitsOnly = cleaned.replace(/[^0-9]/g, '');
+      return (
+        cleaned === '11/30' ||
+        cleaned === '11-30' ||
+        digitsOnly === '1130' ||
+        cleaned === 'nov30' ||
+        cleaned === 'november30' ||
+        cleaned === 'nov/30'
+      );
+    }
+
+    passcodeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      SoundEngine.ensureContext();
+      const val = passcodeInput.value;
+      if (isValidPasscode(val)) {
+        passcodeError.classList.add('hidden');
+        SoundEngine.playUnlockDino();
+        SoundEngine.startMelody();
+        triggerScreenFlash();
+
+        document.getElementById('passcodeScreen').classList.add('hidden');
+        showQuestBanner(
+          'VAULT UNLOCKED • 11/30',
+          'Access Granted: Happy Birthday, Missy!',
+          '3 thrilling missions stand between you and your birthday wish.',
+          '🦖'
+        );
+        prepareMissionBriefing(0, false);
+      } else {
+        SoundEngine.playHitObstacle();
+        passcodeError.classList.remove('hidden');
+        const box = document.getElementById('passcodeScreen');
+        box.classList.remove('animate-shake');
+        void box.offsetWidth;
+        box.classList.add('animate-shake');
+      }
+    });
+
+    // =========================================================================
+    // 6. MISSION BRIEFING, GAMEPLAY & COMPLETION LOGIC
+    // =========================================================================
+    function prepareMissionBriefing(index, showGreeting) {
+      state.missionIndex = index;
+      state.phase = showGreeting ? 'MISSION_DONE' : 'BRIEFING';
+      state.targets = [];
+      state.hazards = [];
+
+      const m = MISSIONS[index];
+      document.getElementById('activeGameBar').classList.add('hidden');
+      document.getElementById('finaleSection').classList.add('hidden');
+
+      const card = document.getElementById('stageCard');
+      card.classList.remove('hidden');
+
+      document.getElementById('stageCardBadge').textContent = `MISSION ${m.id} • DIFFICULTY ${m.stars}`;
+      document.getElementById('stageCardEmotion').textContent = m.emotion;
+      document.getElementById('stageCardTitle').textContent = m.title;
+      document.getElementById('stageCardDesc').textContent = m.briefDesc;
+
+      const greetingBox = document.getElementById('stageGreetingBox');
+      const btnStart = document.getElementById('btnStartOrNext');
+      const btnStartIcon = document.getElementById('btnStartOrNextIcon');
+      const btnStartText = document.getElementById('btnStartOrNextText');
+      const btnRetry = document.getElementById('btnRetryMission');
+
+      if (showGreeting) {
+        greetingBox.classList.remove('hidden');
+        document.getElementById('stageGreetingLabel').textContent = m.greetingLabel;
+        document.getElementById('stageGreetingText').textContent = m.greetingText;
+        btnRetry.classList.remove('hidden');
+
+        if (index < MISSIONS.length - 1) {
+          btnStartIcon.textContent = '➡';
+          btnStartText.textContent = `NEXT: MISSION ${index + 2}`;
+        } else {
+          btnStartIcon.textContent = '🎂';
+          btnStartText.textContent = 'PROCEED TO CAKE & WISH';
+        }
+      } else {
+        greetingBox.classList.add('hidden');
+        btnRetry.classList.add('hidden');
+        btnStartIcon.textContent = '▶';
+        btnStartText.textContent = `START MISSION ${m.id} (${m.timeLimit}s)`;
+      }
+
+      updateHud();
+    }
+
+    function startMissionGameplay(index) {
+      SoundEngine.ensureContext();
+      const m = MISSIONS[index];
+      state.missionIndex = index;
+      state.phase = 'PLAYING';
+      state.progress = 0;
+      state.maxTime = m.timeLimit;
+      state.timeLeft = m.timeLimit;
+      state.timerExpired = false;
+      state.targets = [];
+      state.hazards = [];
+      state.spawnAccumulator = 0;
+      state.hazardAccumulator = 0;
+      state.player.x = canvasW * 0.5;
+      state.player.y = canvasH * 0.65;
+
+      document.getElementById('stageCard').classList.add('hidden');
+      document.getElementById('finaleSection').classList.add('hidden');
+      document.getElementById('activeGameBar').classList.remove('hidden');
+      document.getElementById('btnAssistAdvance').classList.add('hidden');
+      document.getElementById('gameObjectiveText').textContent = m.objectiveText;
+
+      // Seed initial items so action starts immediately
+      for (let i = 0; i < 4; i++) spawnTargetForMission(m);
+      for (let i = 0; i < 2; i++) spawnHazardForMission(m);
+
+      showQuestBanner(
+        `MISSION ${m.id} STARTED • DIFF ${m.difficulty}/5`,
+        m.title,
+        `Goal: ${m.goalCount} in ${m.timeLimit}s!`,
+        m.emoji
+      );
+      updateHud();
+    }
+
+    function completeMission(index, viaAssist = false) {
+      if (state.phase !== 'PLAYING') return;
+      const m = MISSIONS[index];
+      state.score += viaAssist ? 50 : m.difficulty * 75;
+      SoundEngine.playMissionWin();
+      spawnBurst(canvasW * 0.5, canvasH * 0.42, '#fbbf24', 28);
+      spawnBurst(canvasW * 0.5, canvasH * 0.42, '#2dd4bf', 22);
+      prepareMissionBriefing(index, true);
+    }
+
+    document.getElementById('btnStartOrNext').addEventListener('click', () => {
+      if (state.phase === 'BRIEFING') {
+        startMissionGameplay(state.missionIndex);
+      } else if (state.phase === 'MISSION_DONE') {
+        if (state.missionIndex < MISSIONS.length - 1) {
+          prepareMissionBriefing(state.missionIndex + 1, false);
+        } else {
+          enterGrandFinale();
+        }
+      }
+    });
+
+    document.getElementById('btnRetryMission').addEventListener('click', () => {
+      startMissionGameplay(state.missionIndex);
+    });
+
+    document.getElementById('btnAssistAdvance').addEventListener('click', () => {
+      completeMission(state.missionIndex, true);
+    });
+
+    // =========================================================================
+    // 7. MINI-GAME ENTITIES & INTERACTION (POINTER + KEYBOARD)
+    // =========================================================================
+    function spawnTargetForMission(m) {
+      const marginX = Math.max(48, canvasW * 0.08);
+      const topBound = 105;
+      const bottomBound = Math.max(topBound + 120, canvasH - 120);
+
+      let emoji = '🥭';
+      let label = '';
+      if (m.id === 1) {
+        const pool = ['🥭', '🐚', '🥚', '🍍', '🦕'];
+        emoji = pool[Math.floor(Math.random() * pool.length)];
+      } else if (m.id === 2) {
+        const pool = ['🦖', '🦀', '🤣', '🌴'];
+        emoji = pool[Math.floor(Math.random() * pool.length)];
+        label = 'BONK!';
+      } else {
+        const pool = ['⭐', '💖', '🐚', '✨'];
+        emoji = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      const speedScale = 0.75 + m.difficulty * 0.24;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (48 + Math.random() * 58) * speedScale;
+
+      state.targets.push({
+        x: marginX + Math.random() * Math.max(40, canvasW - marginX * 2),
+        y: topBound + Math.random() * Math.max(40, bottomBound - topBound),
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        r: m.id === 3 ? 23 : 26,
+        emoji,
+        label,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnHazardForMission(m) {
+      const marginX = Math.max(48, canvasW * 0.08);
+      const topBound = 110;
+      const bottomBound = Math.max(topBound + 120, canvasH - 125);
+
+      const speedScale = 0.8 + m.difficulty * 0.26;
+      const angle = Math.random() * Math.PI * 2;
+      const speed = (58 + Math.random() * 68) * speedScale;
+
+      const isDecoy = m.id === 2;
+      state.hazards.push({
+        x: marginX + Math.random() * Math.max(40, canvasW - marginX * 2),
+        y: topBound + Math.random() * Math.max(40, bottomBound - topBound),
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        r: 25,
+        emoji: isDecoy ? '🚫' : (m.id === 1 ? '🦀' : '🌑'),
+        tag: isDecoy ? 'DECOY' : ''
+      });
+    }
+
+    function spawnBurst(x, y, color, count = 16) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const spd = 65 + Math.random() * 190;
+        state.particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          life: 0.55 + Math.random() * 0.35,
+          maxLife: 0.9,
+          color,
+          size: 3 + Math.random() * 4
+        });
+      }
+    }
+
+    function handleCanvasTap(clientX, clientY) {
+      if (state.phase !== 'PLAYING') return;
+      SoundEngine.ensureContext();
+      state.pointer.x = clientX;
+      state.pointer.y = clientY;
+      state.pointer.active = true;
+
+      const m = MISSIONS[state.missionIndex];
+
+      // Check direct tap on targets (great for mobile & responsive gameplay)
+      for (let i = state.targets.length - 1; i >= 0; i--) {
+        const t = state.targets[i];
+        const dist = Math.hypot(clientX - t.x, clientY - t.y);
+        if (dist <= t.r + 22) {
+          state.targets.splice(i, 1);
+          state.progress += 1;
+          state.score += 15 * m.difficulty;
+          if (m.id === 2) {
+            SoundEngine.playLaughBoing();
+            spawnBurst(t.x, t.y, '#fde047', 14);
+          } else if (m.id === 3) {
+            SoundEngine.playHeartChime();
+            spawnBurst(t.x, t.y, '#fda4af', 14);
+          } else {
+            SoundEngine.playCollect();
+            spawnBurst(t.x, t.y, '#2dd4bf', 14);
+          }
+          updateHud();
+          if (state.progress >= m.goalCount) {
+            completeMission(state.missionIndex, false);
+            return;
+          }
+          break;
+        }
+      }
+
+      // Check direct tap on hazards / decoys
+      for (let i = state.hazards.length - 1; i >= 0; i--) {
+        const h = state.hazards[i];
+        const dist = Math.hypot(clientX - h.x, clientY - h.y);
+        if (dist <= h.r + 14) {
+          state.hazards.splice(i, 1);
+          SoundEngine.playHitObstacle();
+          spawnBurst(h.x, h.y, '#fb7185', 14);
+          if (state.progress > 0) {
+            state.progress = Math.max(0, state.progress - 1);
+          }
+          updateHud();
+          break;
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      handleCanvasTap(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (state.phase === 'PLAYING') {
+        state.pointer.x = e.clientX;
+        state.pointer.y = e.clientY;
+        state.pointer.active = true;
+      }
+    });
+
+    // =========================================================================
+    // 8. GRAND FINALE: CANDLE BLOW, FIREWORKS, WISH & SKY LANTERN
+    // =========================================================================
+    function enterGrandFinale() {
+      state.phase = 'FINALE';
+      state.targets = [];
+      state.hazards = [];
+      document.getElementById('stageCard').classList.add('hidden');
+      document.getElementById('activeGameBar').classList.add('hidden');
+      document.getElementById('finaleSection').classList.remove('hidden');
+
+      SoundEngine.startMelody();
+      showQuestBanner(
+        'ALL 3 MISSIONS COMPLETE',
+        'Happy Birthday, Missy! 🎂✨',
+        'Blow out the candle, release your wish lantern, and watch the sky light up.',
+        '🏮'
+      );
+      updateHud();
+    }
+
+    function blowOutCandle() {
+      if (state.candleBlown) return;
+      state.candleBlown = true;
+      SoundEngine.playBlowCandle();
+      SoundEngine.startMelody();
+
+      const flame = document.getElementById('candleFlame');
+      const smoke = document.getElementById('candleSmoke');
+      flame.style.opacity = '0';
+      flame.style.transform = 'translateX(-50%) scale(0.1)';
+      smoke.style.opacity = '1';
+
+      document.getElementById('btnBlowCandleText').textContent = 'CANDLE LIT UP THE SKY! 🎉';
+      document.getElementById('finaleSubtitle').innerHTML =
+        'Fireworks are celebrating you, Missy! Now write your birthday wish below and send your sky lantern upward.';
+
+      // Launch celebratory fireworks bursts
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          launchFireworkBurst(
+            canvasW * (0.18 + Math.random() * 0.64),
+            canvasH * (0.16 + Math.random() * 0.34)
+          );
+        }, i * 320);
+      }
+    }
+
+    document.getElementById('candleFlameBtn').addEventListener('click', blowOutCandle);
+    document.getElementById('btnBlowCandle').addEventListener('click', blowOutCandle);
+
+    // Optional microphone blow detection
+    let micStream = null;
+    let micAnalyser = null;
+    let micMonitoring = false;
+
+    document.getElementById('btnMicBlow').addEventListener('click', async () => {
+      const label = document.getElementById('btnMicBlowLabel');
+      if (micMonitoring) {
+        micMonitoring = false;
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+        label.textContent = 'Mic Blow';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        label.textContent = 'Tap Flame';
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const c = SoundEngine.ensureContext();
+        const src = c.createMediaStreamSource(micStream);
+        micAnalyser = c.createAnalyser();
+        micAnalyser.fftSize = 256;
+        src.connect(micAnalyser);
+        micMonitoring = true;
+        label.textContent = 'Blow Now...';
+
+        const dataArray = new Uint8Array(micAnalyser.frequencyBinCount);
+        const checkMic = () => {
+          if (!micMonitoring || state.candleBlown) return;
+          micAnalyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          const avg = sum / dataArray.length;
+          if (avg > 62) {
+            blowOutCandle();
+            micMonitoring = false;
+            if (micStream) micStream.getTracks().forEach(t => t.stop());
+            label.textContent = 'Blown!';
+            return;
+          }
+          requestAnimationFrame(checkMic);
+        };
+        requestAnimationFrame(checkMic);
+      } catch (err) {
+        label.textContent = 'Tap Flame';
+      }
+    });
+
+    function launchFireworkBurst(x, y) {
+      SoundEngine.playFireworkPop();
+      const palette = ['#fbbf24', '#2dd4bf', '#fb7185', '#a78bfa', '#38bdf8', '#fde047'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 80 + Math.random() * 210;
+        state.fireworks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.65 + Math.random() * 0.45,
+          color,
+          size: 2.5 + Math.random() * 3
+        });
+      }
+    }
+
+    // Release Sky Lantern with Missy's Wish
+    document.getElementById('btnReleaseLantern').addEventListener('click', () => {
+      SoundEngine.ensureContext();
+      if (!state.candleBlown) {
+        blowOutCandle();
+      }
+
+      const input = document.getElementById('birthdayWishInput');
+      const wishText = (input.value || '').trim() || "May all of Missy's dreams come true ✨";
+      const statusMsg = document.getElementById('wishStatusMsg');
+
+      SoundEngine.playHeartChime();
+      launchFireworkBurst(canvasW * 0.5, canvasH * 0.25);
+
+      const lantern = document.getElementById('flyingLantern');
+      const caption = document.getElementById('flyingLanternCaption');
+      caption.textContent = `“${wishText}”`;
+
+      lantern.classList.remove('hidden');
+      lantern.classList.remove('animate-lantern-fly');
+      void lantern.offsetWidth;
+      lantern.classList.add('animate-lantern-fly');
+
+      statusMsg.classList.remove('hidden');
+      statusMsg.textContent = `🏮 Your lantern carrying “${wishText}” is rising into the starry sky—may your dream come true, Missy!`;
+      input.value = '';
+
+      setTimeout(() => {
+        lantern.classList.add('hidden');
+      }, 7500);
+    });
+
+    document.getElementById('btnReplayAll').addEventListener('click', () => {
+      state.score = 0;
+      state.candleBlown = false;
+      state.lanternSent = false;
+      document.getElementById('candleFlame').style.opacity = '1';
+      document.getElementById('candleFlame').style.transform = 'translateX(-50%) scale(1)';
+      document.getElementById('candleSmoke').style.opacity = '0';
+      document.getElementById('btnBlowCandleText').textContent = 'BLOW THE CANDLE';
+      document.getElementById('wishStatusMsg').classList.add('hidden');
+      prepareMissionBriefing(0, false);
+    });
+
+    // =========================================================================
+    // 9. BACKGROUND SCENES (LAGOON, CHAOS, SUNSET COVE) & RENDER LOOP
+    // =========================================================================
+    function drawDinoSilhouette(ctx, x, y, scale, flip = false, color = '#071b24') {
+      ctx.save();
+      ctx.translate(x, y);
+      if (flip) ctx.scale(-scale, scale);
+      else ctx.scale(scale, scale);
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      // Long-neck sauropod / dino silhouette
+      ctx.moveTo(-65, 18);
+      ctx.quadraticCurveTo(-30, 8, -10, 12);
+      ctx.lineTo(14, 10);
+      ctx.quadraticCurveTo(22, -26, 30, -52);
+      ctx.quadraticCurveTo(34, -64, 46, -62);
+      ctx.quadraticCurveTo(54, -60, 52, -52);
+      ctx.quadraticCurveTo(42, -48, 36, -24);
+      ctx.lineTo(32, 14);
+      ctx.lineTo(36, 34);
+      ctx.lineTo(26, 34);
+      ctx.lineTo(24, 18);
+      ctx.lineTo(10, 18);
+      ctx.lineTo(8, 34);
+      ctx.lineTo(-2, 34);
+      ctx.lineTo(-4, 18);
+      ctx.lineTo(-22, 18);
+      ctx.lineTo(-24, 34);
+      ctx.lineTo(-34, 34);
+      ctx.lineTo(-34, 18);
+      ctx.quadraticCurveTo(-52, 22, -65, 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBeachBackground(theme, timeSec) {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvasH);
+
+      if (theme === 'lagoon') {
+        // Mission 1: Bright tropical turquoise beach & lagoon
+        grad.addColorStop(0, '#0891b2');
+        grad.addColorStop(0.52, '#2dd4bf');
+        grad.addColorStop(0.55, '#0ea5e9');
+        grad.addColorStop(0.76, '#f5d08a');
+        grad.addColorStop(1, '#eab308');
+      } else if (theme === 'chaos') {
+        // Mission 2: Vibrant electric coral-teal party beach
+        grad.addColorStop(0, '#1e1b4b');
+        grad.addColorStop(0.45, '#0f766e');
+        grad.addColorStop(0.62, '#115e59');
+        grad.addColorStop(0.78, '#fcd34d');
+        grad.addColorStop(1, '#f59e0b');
+      } else {
+        // Mission 3 & Finale: Golden-rose twilight dinosaur sunset cove
+        grad.addColorStop(0, '#090d1f');
+        grad.addColorStop(0.36, '#311042');
+        grad.addColorStop(0.62, '#be185d');
+        grad.addColorStop(0.76, '#f59e0b');
+        grad.addColorStop(1, '#1e1b2e');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // Sun or glowing moon
+      const sunY = theme === 'sunset' ? canvasH * 0.44 : canvasH * 0.22;
+      const sunX = canvasW * 0.76;
+      const sunRadius = Math.min(canvasW, canvasH) * 0.085;
+      ctx.save();
+      ctx.fillStyle = theme === 'sunset' ? 'rgba(253, 224, 71, 0.85)' : 'rgba(254, 249, 195, 0.82)';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Twinkling stars in sunset / chaos
+      if (theme !== 'lagoon') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 197 + 53) % 100) * 0.01 * canvasW;
+          const sy = ((i * 89 + 23) % 45) * 0.01 * canvasH;
+          const blink = 0.35 + 0.65 * Math.abs(Math.sin(timeSec * 2 + i));
+          ctx.globalAlpha = blink;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Distant dinosaur silhouettes along the beach ridge
+      const ridgeY = canvasH * 0.64;
+      const silColor = theme === 'lagoon' ? 'rgba(13, 148, 136, 0.42)' : 'rgba(15, 23, 42, 0.58)';
+      drawDinoSilhouette(ctx, canvasW * 0.18, ridgeY - 12, Math.max(0.7, canvasW / 1200), false, silColor);
+      drawDinoSilhouette(ctx, canvasW * 0.84, ridgeY - 6, Math.max(0.55, canvasW / 1500), true, silColor);
+
+      // Animated ocean wave line
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, canvasH * 0.68);
+      for (let x = 0; x <= canvasW; x += 24) {
+        const wy = canvasH * 0.68 + Math.sin(x * 0.015 + timeSec * 2.4) * 6;
+        ctx.lineTo(x, wy);
+      }
+      ctx.lineTo(canvasW, canvasH);
+      ctx.lineTo(0, canvasH);
+      ctx.closePath();
+      ctx.fillStyle = theme === 'sunset' ? 'rgba(15, 23, 42, 0.72)' : 'rgba(248, 224, 156, 0.55)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function updateSimulation(dt, timeSec) {
+      if (state.phase === 'PLAYING') {
+        const m = MISSIONS[state.missionIndex];
+        state.timeLeft -= dt;
+
+        // Smoothly follow pointer if active
+        if (state.pointer.active) {
+          const dx = state.pointer.x - state.player.x;
+          const dy = state.pointer.y - state.player.y;
+          state.player.x += dx * Math.min(1, dt * 11);
+          state.player.y += dy * Math.min(1, dt * 11);
+        }
+
+        // Spawn targets & hazards based on difficulty
+        state.spawnAccumulator += dt;
+        state.hazardAccumulator += dt;
+        const spawnInterval = Math.max(0.38, 1.05 - m.difficulty * 0.13);
+        const hazardInterval = Math.max(0.65, 1.55 - m.difficulty * 0.18);
+
+        if (state.spawnAccumulator >= spawnInterval && state.targets.length < 9) {
+          state.spawnAccumulator = 0;
+          spawnTargetForMission(m);
+        }
+        if (state.hazardAccumulator >= hazardInterval && state.hazards.length < 5) {
+          state.hazardAccumulator = 0;
+          spawnHazardForMission(m);
+        }
+
+        // Move targets & check proximity collection with player dino
+        for (let i = state.targets.length - 1; i >= 0; i--) {
+          const t = state.targets[i];
+          t.x += t.vx * dt;
+          t.y += t.vy * dt;
+          t.pulse += dt * 6;
+
+          if (t.x < 34 || t.x > canvasW - 34) t.vx *= -1;
+          if (t.y < 100 || t.y > canvasH - 110) t.vy *= -1;
+
+          const distPlayer = Math.hypot(state.player.x - t.x, state.player.y - t.y);
+          if (distPlayer <= state.player.r + t.r) {
+            state.targets.splice(i, 1);
+            state.progress += 1;
+            state.score += 15 * m.difficulty;
+            SoundEngine.playCollect();
+            spawnBurst(t.x, t.y, '#34d399', 12);
+            updateHud();
+            if (state.progress >= m.goalCount) {
+              completeMission(state.missionIndex, false);
+              return;
+            }
+          }
+        }
+
+        // Move hazards & check collision with player dino
+        for (let i = state.hazards.length - 1; i >= 0; i--) {
+          const h = state.hazards[i];
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          if (h.x < 34 || h.x > canvasW - 34) h.vx *= -1;
+          if (h.y < 100 || h.y > canvasH - 110) h.vy *= -1;
+
+          const distHazard = Math.hypot(state.player.x - h.x, state.player.y - h.y);
+          if (distHazard <= state.player.r + h.r - 6) {
+            state.hazards.splice(i, 1);
+            SoundEngine.playHitObstacle();
+            spawnBurst(h.x, h.y, '#fb7185', 14);
+            if (state.progress > 0) {
+              state.progress = Math.max(0, state.progress - 1);
+            }
+            updateHud();
+          }
+        }
+
+        // Timer expiration handling (shows Dino Boost assist button so she never gets stuck)
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          state.timerExpired = true;
+          document.getElementById('btnAssistAdvance').classList.remove('hidden');
+          document.getElementById('gameObjectiveText').textContent =
+            "Time's up! Tap Retry or use Dino Boost to continue.";
+        }
+
+        updateHud();
+      }
+
+      // Update particles
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+
+      // Update fireworks
+      if (state.phase === 'FINALE' && state.candleBlown && Math.random() < dt * 1.4) {
+        launchFireworkBurst(
+          canvasW * (0.15 + Math.random() * 0.7),
+          canvasH * (0.14 + Math.random() * 0.34)
+        );
+      }
+
+      for (let i = state.fireworks.length - 1; i >= 0; i--) {
+        const f = state.fireworks[i];
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        f.vy += 110 * dt; // gravity
+        f.alpha -= f.decay * dt;
+        if (f.alpha <= 0) state.fireworks.splice(i, 1);
+      }
+    }
+
+    function renderScene(timeSec) {
+      const activeMission = MISSIONS[Math.min(state.missionIndex, MISSIONS.length - 1)];
+      const theme = state.phase === 'FINALE' ? 'sunset' : activeMission.theme;
+      drawBeachBackground(theme, timeSec);
+
+      if (state.phase === 'PLAYING') {
+        // Draw targets
+        for (const t of state.targets) {
+          const scale = 1 + Math.sin(t.pulse) * 0.08;
+          ctx.save();
+          ctx.translate(t.x, t.y);
+          ctx.scale(scale, scale);
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+          ctx.beginPath();
+          ctx.arc(0, 0, t.r + 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(45, 212, 191, 0.7)';
+          ctx.stroke();
+
+          ctx.font = `${Math.round(t.r * 1.15)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(t.emoji, 0, 1);
+          ctx.restore();
+        }
+
+        // Draw hazards / decoys
+        for (const h of state.hazards) {
+          ctx.save();
+          ctx.translate(h.x, h.y);
+          ctx.fillStyle = 'rgba(127, 29, 29, 0.75)';
+          ctx.beginPath();
+          ctx.arc(0, 0, h.r + 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(251, 113, 133, 0.85)';
+          ctx.stroke();
+
+          ctx.font = `${Math.round(h.r * 1.1)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(h.emoji, 0, 1);
+          ctx.restore();
+        }
+
+        // Draw Missy's playable Roblox-style Dino avatar badge
+        ctx.save();
+        ctx.translate(state.player.x, state.player.y);
+        ctx.fillStyle = 'rgba(20, 184, 166, 0.28)';
+        ctx.beginPath();
+        ctx.arc(0, 0, state.player.r + 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.beginPath();
+        ctx.arc(0, 0, state.player.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#fde047';
+        ctx.stroke();
+
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🦖', 0, 2);
+        ctx.restore();
+      }
+
+      // Draw burst particles
+      for (const p of state.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw fireworks
+      for (const f of state.fireworks) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, f.alpha);
+        ctx.fillStyle = f.color;
+        ctx.shadowColor = f.color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function mainLoop(timestamp) {
+      if (!state.lastFrameTime) state.lastFrameTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - state.lastFrameTime) / 1000);
+      state.lastFrameTime = timestamp;
+      const timeSec = timestamp / 1000;
+
+      updateSimulation(dt, timeSec);
+      renderScene(timeSec);
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    window.addEventListener('load', () => {
+      requestAnimationFrame(mainLoop);
+    });
+
+    // Audio HUD button listeners
+    document.getElementById('btnMelodyToggle').addEventListener('click', () => {
+      SoundEngine.toggleMelody();
+    });
+    document.getElementById('btnMuteToggle').addEventListener('click', () => {
+      SoundEngine.toggleMute();
+    });
+  </script>
+</body>
+</html>
